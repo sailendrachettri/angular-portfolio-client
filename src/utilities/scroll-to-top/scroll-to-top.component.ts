@@ -8,7 +8,7 @@ import { Component, HostListener } from '@angular/core';
     <div *ngIf="isScrolled" class="right-7 lg:right-10 bottom-10 fixed">
       <div
         (click)="scrollToTop()"
-        class="bg-secondary h-9 w-9 lg:h-12 lg:w-12 p-2 rounded-full flex justify-center items-center text-primary cursor-pointer"
+        class="bg-secondary h-9 w-9 lg:h-12 lg:w-12 p-2 rounded-lg flex justify-center items-center text-primary cursor-pointer"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
