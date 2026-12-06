@@ -228,7 +228,7 @@ export class ProjectsComponent {
   ];
 
    get filteredProjects(): Project[] {
-    if (this.activeFilter === 'all') return this.projects.filter(p => p.type !== 'archive');
+    if (this.activeFilter === 'all') return this.projects.filter(p => p.type !== 'archive' && p.type != "frontend");
     return this.projects.filter(p => p.type === this.activeFilter);
   }
 
