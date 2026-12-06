@@ -26,6 +26,7 @@ export class TeckStackComponent {
     // 'Python',
     // 'MongoDB',
     'Tailwind CSS',
+    'GSAP Animations',
     'C & C++',
     'Bootstrap',
     "GSAP",
