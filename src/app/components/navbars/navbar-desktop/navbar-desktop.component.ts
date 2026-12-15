@@ -49,6 +49,16 @@ export class NavbarDesktopComponent
   ngAfterViewInit(): void {
     this.lastScrollY = window.scrollY;
 
+    // animate nav item from top
+    const navItemTimeline = gsap.timeline();
+
+    navItemTimeline.from('.nav-items', {
+      y: -100,
+      duration: 0.5,
+      opacity: 0,
+      stagger: 0.2
+    })
+
     window.addEventListener('scroll', this.handleScroll, {
       passive: true,
     });
