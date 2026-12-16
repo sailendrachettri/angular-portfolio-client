@@ -1,4 +1,4 @@
-<div class="lg:px-[7rem] bg-primary text-white pb-24">
+<div #projectSection class="lg:px-[7rem] bg-primary text-white pb-24">
   <div class="flex flex-col items-center pt-16">
     <!-- headings -->
     <div class="pb-16 flex flex-col items-center">
@@ -35,10 +35,11 @@
       </div>
 
       <!-- PROJECT GRID -->
-      <div class="flex flex-wrap justify-center 2xl:justify-between gap-10">
+      <div class="gsap-card-container flex flex-wrap justify-center 2xl:justify-between gap-10">
         <app-project-card
           *ngFor="let project of filteredProjects"
           [project]="project"
+          class="gsap-card"
         ></app-project-card>
       </div>
     </div>

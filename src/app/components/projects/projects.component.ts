@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { NgClass, NgFor, NgIf } from '@angular/common';
 import { LargeHeadingWrapperComponent } from 'src/utilities/large-heading-wrapper/large-heading-wrapper.component';
 import { SmallHeadingWrapperComponent } from 'src/utilities/small-heading-wrapper/small-heading-wrapper.component';
 import { Project, ProjectCardComponent, ProjectType } from 'src/reusable/project-cards/project-card.component';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-projects',
@@ -20,8 +23,35 @@ import { Project, ProjectCardComponent, ProjectType } from 'src/reusable/project
 ],
   templateUrl: './projects.component.html',
 })
-export class ProjectsComponent {
+export class ProjectsComponent implements AfterViewInit, OnDestroy {
 
+  @ViewChild('projectSection')
+  projectSection!: ElementRef
+
+  private ctx!:  gsap.Context;
+
+  ngAfterViewInit(): void {
+    this.ctx =  gsap.context(()=>{
+      gsap.from('.gsap-card', {
+        y: 50,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.3,
+        ease: "power3.out",
+
+        scrollTrigger: {
+          trigger: '.gsap-card-container',
+          start: "top 90%",
+          toggleActions: "play none none reverse  ",
+          // markers: true
+        }
+      } )
+    }, this.projectSection.nativeElement)
+  }
+
+  ngOnDestroy(): void {
+    this.ctx?.revert();
+  }
   
   // Getting the path name
   currentPath: string = '';
@@ -74,6 +104,7 @@ export class ProjectsComponent {
   pushGrid: string = 'https://sailendrachettri.github.io/push-grid';
   autoHideNavUrl: string = 'https://sailendrachettri.github.io/auto-hiding-navigation-bar';
   horizontalScrollEffectUrl: string = 'https://sailendrachettri.github.io/horizontal-effect-on-scroll-gsap';
+  
 
    filters: { label: string; value: ProjectType | 'all' }[] = [
     { label: 'All', value: 'all' },

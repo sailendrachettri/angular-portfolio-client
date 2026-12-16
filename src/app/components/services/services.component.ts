@@ -1,10 +1,7 @@
-import { AfterViewInit, Component, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   featherCommand,
-  featherCpu,
-  featherLayers,
-  featherSlack,
   featherSliders,
   featherWind,
 } from '@ng-icons/feather-icons';
@@ -28,9 +25,12 @@ gsap.registerPlugin(ScrollTrigger)
   templateUrl: './services.component.html',
 })
 export class ServicesComponent implements AfterViewInit,OnDestroy {
+  @ViewChild('servicesSection')
+  servicesSection!: ElementRef
   private ctx! : gsap.Context;
 
   ngAfterViewInit(): void {
+    
     this.ctx = gsap.context(()=>{
       // const cardTimeline = gsap.timeline();
 
@@ -47,7 +47,7 @@ export class ServicesComponent implements AfterViewInit,OnDestroy {
           toggleActions: "play none none reverse"
         }
       })
-    })
+    }, this.servicesSection.nativeElement)
   }
 
   ngOnDestroy(): void {
