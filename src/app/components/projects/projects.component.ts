@@ -43,7 +43,6 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
           trigger: '.gsap-card-container',
           start: "top 90%",
           toggleActions: "play none none reverse  ",
-          // markers: true
         }
       } )
     }, this.projectSection.nativeElement)

@@ -29,7 +29,7 @@ export class EducationExperienceComponent implements AfterViewInit, OnDestroy {
           trigger: ".gsap-edu-exp-container",
           start: "top -15%",
           toggleActions: "play none none reverse",
-          markers: true
+          
         }
       })
       gsap.from('.gsap-edu-exp-card-right', {
@@ -41,7 +41,7 @@ export class EducationExperienceComponent implements AfterViewInit, OnDestroy {
           trigger: ".gsap-edu-exp-container",
           start: "top -15%",
           toggleActions: "play none none reverse",
-          markers: true
+          
         }
       })
 
