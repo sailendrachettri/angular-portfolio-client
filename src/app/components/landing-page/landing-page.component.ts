@@ -1,7 +1,8 @@
 import { NgIf } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { octMarkGithub } from '@ng-icons/octicons';
+import gsap from 'gsap';
 
 @Component({
   selector: 'app-landing-page',
@@ -9,7 +10,22 @@ import { octMarkGithub } from '@ng-icons/octicons';
   viewProviders: [provideIcons({ octMarkGithub })],
   templateUrl: './landing-page.component.html',
 })
-export class LandingPageComponent implements OnInit, OnDestroy {
+export class LandingPageComponent implements OnInit, OnDestroy, AfterViewInit {
+  private ctx!: gsap.Context;
+  @ViewChild('heroSectionBtn')
+  heroSectionBtn! : ElementRef;
+
+  ngAfterViewInit(): void {
+    this.ctx = gsap.context(()=>{
+      gsap.from('.gsap-hero-section-action-button', {
+        opacity: 0,
+        scale: 0.1,
+        duration: 3,
+        // stagger: 0.2
+      })
+    }, this.heroSectionBtn.nativeElement)
+  }
+
   bg = 'assets/backgrounds/bg.png';
   github_url: string = 'https://github.com/sailendrachettri';
   resume: string =
@@ -38,5 +54,6 @@ export class LandingPageComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     clearInterval(this.typingInterval);
+    this.ctx?.revert();
   }
 }
