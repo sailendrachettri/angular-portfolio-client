@@ -11,13 +11,13 @@ import { NavbarDesktopComponent } from '../components/navbars/navbar-desktop/nav
 import { MobileNavbarComponent } from '../components/navbars/mobile-navbar/mobile-navbar.component';
 import { NavigationEnd, Router } from '@angular/router';
 import { ScrollToTopComponent } from '../../utilities/scroll-to-top/scroll-to-top.component';
+import { FooterSignatureComponent } from '../components/footer-signature/footer-signature.component';
 
 @Component({
   selector: 'app-homepage',
   imports: [
     NavbarDesktopComponent,
     MobileNavbarComponent,
-    FooterComponent,
     ScrollToTopComponent,
     LandingPageComponent,
     ServicesComponent,
@@ -26,7 +26,8 @@ import { ScrollToTopComponent } from '../../utilities/scroll-to-top/scroll-to-to
     TeckStackComponent,
     NewslettersComponent,
     ProjectsComponent,
-  ],
+    FooterSignatureComponent
+],
   templateUrl: './homepage.component.html',
 })
 export class HomepageComponent {

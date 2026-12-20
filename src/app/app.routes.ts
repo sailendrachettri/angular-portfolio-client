@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { HomepageComponent } from './areas/public/homepage/homepage.component';
 import { ContactsDashboardComponent } from './areas/auth/modules/contacts-dashboard/contacts-dashboard.component';
 import { NewsletterDashboardComponent } from './areas/auth/modules/newsletter-dashboard/newsletter-dashboard.component';
 import { SystemAdminHomeComponent } from './areas/auth/system-admin/system-admin-home/system-admin-home.component';
@@ -9,6 +8,7 @@ import { DevWellbeingComponent } from './areas/public/dev-wellbeing/dev-wellbein
 import { NeoPolarCamComponent } from './areas/public/new-polar-cam/neo-polar-cam.component';
 import { ExpenseXComponent } from './areas/public/expensex/expensex.component';
 import { SharednotesComponent } from './areas/public/sharednotes/sharednotes.component';
+import { HomepageComponent } from './homepage/homepage.component';
 
 export const routes: Routes = [
   // ------------------------------------------------Public Route------------------------------------------------
