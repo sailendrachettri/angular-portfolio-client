@@ -6,6 +6,7 @@ import { SmallHeadingWrapperComponent } from 'src/utilities/small-heading-wrappe
 import { Project, ProjectCardComponent, ProjectType } from 'src/reusable/project-cards/project-card.component';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ProjectLargeHeadingComponent } from '../project-large-heading/project-large-heading.component';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
@@ -19,7 +20,8 @@ gsap.registerPlugin(ScrollTrigger);
     SmallHeadingWrapperComponent,
     RouterLink,
     RouterLinkActive,
-    ProjectCardComponent
+    ProjectCardComponent,
+    ProjectLargeHeadingComponent
 ],
   templateUrl: './projects.component.html',
 })
