@@ -14,14 +14,19 @@ export class ProjectLargeHeadingComponent implements OnDestroy, AfterViewInit{
   @ViewChild('projectLargeHeadingSection')
   projectLargeHeadingSection! : ElementRef;
 
+  projectCollectionBgImg : string = "/assets/backgrounds/project-collection-bg.png";
+
   ngAfterViewInit(): void {
     this.ctx = gsap.context(()=>{
       gsap.to('.gsap-cover-image', {
-        scale: 0.2,
+        scale: 0.168,
+        y: 414,
+        x: 10,
 
         scrollTrigger: {
           trigger: this.projectLargeHeadingSection.nativeElement,
-          start: "top 15%",
+          start: "top 9%",
+          end: "+=850",
           scrub: true,
           markers : true,
         }
