@@ -12,6 +12,7 @@ import { MobileNavbarComponent } from '../components/navbars/mobile-navbar/mobil
 import { NavigationEnd, Router } from '@angular/router';
 import { ScrollToTopComponent } from '../../utilities/scroll-to-top/scroll-to-top.component';
 import { FooterSignatureComponent } from '../components/footer-signature/footer-signature.component';
+import { MarqueeComponent } from 'src/reusable/marquee/marquee.component';
 
 @Component({
   selector: 'app-homepage',
@@ -26,7 +27,8 @@ import { FooterSignatureComponent } from '../components/footer-signature/footer-
     TeckStackComponent,
     NewslettersComponent,
     ProjectsComponent,
-    FooterSignatureComponent
+    FooterSignatureComponent,
+    MarqueeComponent
 ],
   templateUrl: './homepage.component.html',
 })
